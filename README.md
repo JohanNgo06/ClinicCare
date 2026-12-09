@@ -1,33 +1,33 @@
-# 🏥 ClinicCare — Hệ Thống Quản Lý Phòng Khám Đa Khoa
+# ClinicCare — Hệ Thống Quản Lý Phòng Khám Đa Khoa
 
 Ứng dụng Desktop quản lý quy trình khám chữa bệnh đa khoa xây dựng bằng **Java Swing** theo kiến trúc **3 lớp (`GUI` $\leftrightarrow$ `BUS` $\leftrightarrow$ `DAO`)**, sử dụng **FlatLaf** cho giao diện hiện đại và **Microsoft SQL Server** lưu trữ dữ liệu.
 
 ---
 
-## 1. Cấu trúc thư mục & Kiến trúc dự án
+## 1. Cấu trúc dự án trên NetBeans
+
+Khi mở project trên tab **Projects** của NetBeans, cây thư mục chuẩn gồm đủ **13 package** và **11 thư viện** như sau:
 
 ```text
 ClinicCare/
-├── database/
-│   └── ClinicCareDB.sql          # Kịch bản tạo 20 bảng CSDL + Dữ liệu mẫu
-├── lib/                          # Chứa đủ 11 thư viện .jar dùng chung
-└── src/
-    ├── com/cliniccare/
-    │   ├── db/                   # DBConnect.java (Kết nối SQL Server)
-    │   ├── entity/               # Các lớp đối tượng ánh xạ 20 bảng CSDL (TaiKhoan, BenhNhan, LichHen...)
-    │   ├── dao/                  # Tầng truy vấn SQL (SELECT, INSERT, UPDATE, DELETE)
-    │   ├── bus/                  # Tầng xử lý nghiệp vụ & kiểm tra điều kiện (Validation, FEFO, trừ cọc...)
-    │   ├── utils/                # Tiện ích dùng chung (ThemeUtils, SessionManager, TrangThaiConstants)
-    │   └── gui/
-    │       ├── main/             # FrmMain.java (Khung cửa sổ chính + Sidebar điều hướng)
-    │       ├── auth/             # FrmDangNhap.java (Đăng nhập, Đăng ký, Quên mật khẩu OTP)
-    │       ├── patient/          # Các màn hình của Bệnh nhân (Pnl...)
-    │       ├── receptionist/     # Các màn hình của Lễ tân / Thu ngân (Pnl...)
-    │       ├── doctor/           # Các màn hình của Bác sĩ (Pnl...)
-    │       ├── admin/            # Các màn hình của Quản trị viên (Pnl...)
-    │       └── dialog/           # Các cửa sổ bật lên Thêm/Sửa/Đổi (Dlg...)
-    └── resources/icons/          # Tài nguyên icon vector (.svg)
+├── Source Packages/
+│   ├── com.cliniccare.bus              # Tầng xử lý nghiệp vụ & kiểm tra điều kiện (Validation, FEFO, trừ cọc...)
+│   ├── com.cliniccare.dao              # Tầng truy vấn SQL (SELECT, INSERT, UPDATE, DELETE)
+│   ├── com.cliniccare.db               # DBConnect.java (Kết nối SQL Server)
+│   ├── com.cliniccare.entity           # Các lớp đối tượng ánh xạ 20 bảng CSDL (TaiKhoan, BenhNhan, LichHen...)
+│   ├── com.cliniccare.gui.admin        # Các màn hình của Quản trị viên (Pnl...)
+│   ├── com.cliniccare.gui.auth         # FrmDangNhap.java (Đăng nhập, Đăng ký, Quên mật khẩu OTP)
+│   ├── com.cliniccare.gui.dialog       # Các cửa sổ bật lên Thêm/Sửa/Đổi (Dlg...)
+│   ├── com.cliniccare.gui.doctor       # Các màn hình của Bác sĩ (Pnl...)
+│   ├── com.cliniccare.gui.main         # FrmMain.java (Khung cửa sổ chính + Sidebar điều hướng)
+│   ├── com.cliniccare.gui.patient      # Các màn hình của Bệnh nhân (Pnl...)
+│   ├── com.cliniccare.gui.receptionist # Các màn hình của Lễ tân / Thu ngân (Pnl...)
+│   ├── com.cliniccare.utils            # Tiện ích dùng chung (ThemeUtils, SessionManager, TrangThaiConstants)
+│   └── resources.icons                 # Tài nguyên icon vector (.svg)
+└── Libraries/                          # Đủ 11 file .jar từ thư mục lib/
 ```
+
+*(Lưu ý: Thư mục `database/ClinicCareDB.sql` và `lib/` nằm ở thư mục gốc của dự án — có thể xem trực tiếp trong tab **Files** của NetBeans hoặc Windows Explorer).*
 
 ---
 
@@ -90,30 +90,29 @@ Sau khi chạy xong `ClinicCareDB.sql`, hệ thống có sẵn 6 tài khoản v�
 Mở **Git Bash** tại thư mục muốn lưu code và chạy lần lượt:
 
 ```bash
-git clone [https://github.com/NVM2006/ClinicCare.git](https://github.com/NVM2006/ClinicCare.git)
+git clone [https://github.com/JohanNgo06/ClinicCare.git](https://github.com/JohanNgo06/ClinicCare.git)
 cd ClinicCare
-git checkout dev
 
-# Tạo nhánh cá nhân (chỉ chạy đúng 1 lệnh tương ứng với tên của bạn):
-git checkout -b feat/manh-nv-auth-admin      # Mạnh Văn Ngô
-git checkout -b feat/manh-nd-patient         # Nguyễn Đức Mạnh
-git checkout -b feat/thao-hp-reception       # Hoàng Phương Thảo
-git checkout -b feat/thanh-pt-doctor         # Phùng Thị Hoài Thanh
-git checkout -b feat/thu-dn-admin            # Đỗ Nguyễn Anh Thu
+# Tạo nhánh cá nhân từ main (chỉ chạy đúng 1 lệnh tương ứng với tên của bạn):
+git checkout -b feat/nv-auth-admin      # Mạnh Văn Ngô
+git checkout -b feat/nd-patient         # Nguyễn Đức Mạnh
+git checkout -b feat/hp-reception       # Hoàng Phương Thảo
+git checkout -b feat/pt-doctor          # Phùng Thị Hoài Thanh
+git checkout -b feat/dn-admin           # Đỗ Nguyễn Anh Thu
 
 # Đẩy nhánh cá nhân lên GitHub lần đầu:
 git push -u origin HEAD
 ```
 
 ### Thao tác Git hằng ngày
-> **Nguyên tắc bắt buộc:** Tuyệt đối **KHÔNG** code và **KHÔNG** push trực tiếp lên nhánh `main` hoặc `dev`.
+> **Nguyên tắc bắt buộc:** Tuyệt đối **KHÔNG** push trực tiếp code chưa hoàn thiện hoặc đang báo lỗi đỏ lên nhánh `main`.
 
-* **Trước khi bắt đầu code (kéo cập nhật mới nhất từ nhóm về nhánh mình):**
+* **Trước khi bắt đầu code (kéo code mới nhất từ `main` về nhánh cá nhân):**
   ```bash
-  git checkout dev
-  git pull origin dev
+  git checkout main
+  git pull origin main
   git checkout feat/ten-nhanh-cua-ban
-  git merge dev
+  git merge main
   ```
 * **Sau khi code xong (lưu và đẩy lên nhánh cá nhân):**
   ```bash
@@ -121,7 +120,7 @@ git push -u origin HEAD
   git commit -m "feat(ten-man-hinh): mo ta ngan gon chuc nang vua lam"
   git push origin feat/ten-nhanh-cua-ban
   ```
-* **Khi hoàn thành trọn vẹn một chức năng:** Lên GitHub tạo **Pull Request** từ nhánh cá nhân vào nhánh **`dev`** để trưởng nhóm kiểm tra và gộp code.
+* **Khi hoàn thành trọn vẹn một chức năng & chạy không lỗi:** Lên GitHub tạo **Pull Request** từ nhánh cá nhân (`feat/...`) vào nhánh **`main`** để trưởng nhóm kiểm tra và gộp code.
 
 ---
 
