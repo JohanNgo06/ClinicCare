@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.cliniccare.gui.auth;
-
+import com.cliniccare.bus.TaiKhoanBUS;
+import com.cliniccare.gui.main.FrmMain;
+import com.cliniccare.utils.ThemeUtils;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Manh Ngo
@@ -11,12 +15,14 @@ package com.cliniccare.gui.auth;
 public class FrmDangNhap extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmDangNhap.class.getName());
-
+    private final TaiKhoanBUS taiKhoanBUS = new TaiKhoanBUS();
+    private java.awt.Image originalMainIcon;
     /**
      * Creates new form FrmDangNhap
      */
     public FrmDangNhap() {
         initComponents();
+        initCustomUI();
     }
 
     /**
@@ -28,20 +34,418 @@ public class FrmDangNhap extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlLeft = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        sds = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        pnlRight = new javax.swing.JPanel();
+        pnlAuthContainer = new javax.swing.JPanel();
+        tabAuth = new javax.swing.JTabbedPane();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        txtEmailDN = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        btnDangNhap = new javax.swing.JButton();
+        txtMatKhauDN = new javax.swing.JPasswordField();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
+        txtHoTenDK = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        txtSdtDK = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        txtEmailDK = new javax.swing.JTextField();
+        txtOTPDK = new javax.swing.JTextField();
+        btnGuiOTPDK = new javax.swing.JButton();
+        jLabel15 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        txtMatKhauDK = new javax.swing.JPasswordField();
+        txtXacNhanMK = new javax.swing.JPasswordField();
+        txtNgaySinhDK = new javax.swing.JFormattedTextField();
+        btnDangKy = new javax.swing.JButton();
+        cboGioiTinhDK = new javax.swing.JComboBox<>();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel19 = new javax.swing.JLabel();
+        txtEmailQMK = new javax.swing.JTextField();
+        btnGuiOTP = new javax.swing.JButton();
+        jLabel20 = new javax.swing.JLabel();
+        txtOTP = new javax.swing.JTextField();
+        jLabel21 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        btnDoiMatKhau = new javax.swing.JButton();
+        jLabel23 = new javax.swing.JLabel();
+        txtMatKhauMoi = new javax.swing.JPasswordField();
+        txtXacNhanMKMoi = new javax.swing.JPasswordField();
+        lblTieuDeChinh = new javax.swing.JLabel();
+        lblMoTaChinh = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setMaximumSize(new java.awt.Dimension(1280, 1024));
+        setPreferredSize(new java.awt.Dimension(1080, 680));
+        setSize(new java.awt.Dimension(1080, 680));
+        getContentPane().setLayout(new java.awt.GridLayout(1, 2));
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        pnlLeft.setBackground(new java.awt.Color(15, 118, 110));
+        pnlLeft.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons/smallMainIcon.png"))); // NOI18N
+        jLabel1.setText("ClinicCare");
+        jLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        pnlLeft.add(jLabel1, java.awt.BorderLayout.NORTH);
+
+        jPanel4.setBackground(new java.awt.Color(15, 118, 110));
+        jPanel4.setOpaque(false);
+        jPanel4.setLayout(new java.awt.GridBagLayout());
+
+        jPanel3.setBackground(new java.awt.Color(15, 118, 110));
+        jPanel3.setLayout(new javax.swing.BoxLayout(jPanel3, javax.swing.BoxLayout.PAGE_AXIS));
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons/mainIconpng.png"))); // NOI18N
+        jLabel3.setText("Phòng Khám ClinicCare");
+        jLabel3.setAlignmentX(0.5F);
+        jLabel3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jLabel3.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+        jPanel3.add(jLabel3);
+
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setText("<html><div style='text-align: center; width: 235px; margin-top: 8px;'>Hệ thống quản lý phòng khám desktop: tiếp nhận bệnh nhân, đặt lịch khám, khám lâm sàng và thanh toán tập trung.</div></html>");
+        jLabel2.setAlignmentX(0.5F);
+        jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        jLabel2.setMaximumSize(null);
+        jLabel2.setMinimumSize(null);
+        jLabel2.setPreferredSize(null);
+        jPanel3.add(jLabel2);
+
+        jPanel4.add(jPanel3, new java.awt.GridBagConstraints());
+
+        pnlLeft.add(jPanel4, java.awt.BorderLayout.CENTER);
+
+        sds.setBackground(new java.awt.Color(15, 118, 110));
+        sds.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 10, 12, 1), javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(45, 138, 131)), javax.swing.BorderFactory.createEmptyBorder(12, 0, 0, 0))));
+        sds.setLayout(new java.awt.BorderLayout());
+
+        jLabel4.setForeground(new java.awt.Color(204, 251, 241));
+        jLabel4.setText("Phiên bản Desktop 2.4");
+        jLabel4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        sds.add(jLabel4, java.awt.BorderLayout.LINE_START);
+
+        pnlLeft.add(sds, java.awt.BorderLayout.PAGE_END);
+
+        getContentPane().add(pnlLeft);
+
+        pnlRight.setBackground(new java.awt.Color(255, 255, 255));
+        pnlRight.setLayout(new java.awt.GridBagLayout());
+
+        pnlAuthContainer.setBackground(new java.awt.Color(255, 255, 255));
+        pnlAuthContainer.setPreferredSize(new java.awt.Dimension(400, 500));
+
+        tabAuth.setBackground(new java.awt.Color(255, 255, 255));
+        tabAuth.setForeground(new java.awt.Color(0, 0, 0));
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel7.setForeground(new java.awt.Color(51, 65, 85));
+        jLabel7.setText("Email hoặc tên đăng nhập");
+
+        jLabel8.setForeground(new java.awt.Color(51, 65, 85));
+        jLabel8.setText("Mật khẩu");
+
+        btnDangNhap.setText("Đăng nhập");
+
+        txtMatKhauDN.setText("jPasswordField1");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel8)
+                    .addComponent(txtEmailDN)
+                    .addComponent(txtMatKhauDN, javax.swing.GroupLayout.DEFAULT_SIZE, 392, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnDangNhap, javax.swing.GroupLayout.PREFERRED_SIZE, 392, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtEmailDN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtMatKhauDN, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnDangNhap, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(224, Short.MAX_VALUE))
         );
 
-        pack();
+        tabAuth.addTab("Đăng nhập", jPanel1);
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel11.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel11.setText("Họ và tên");
+
+        jLabel12.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel12.setText("Số điện thoại");
+
+        jLabel13.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel13.setText("Email");
+
+        jLabel14.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel14.setText("Mã OTP 6 số");
+
+        btnGuiOTPDK.setText("Nhận OTP");
+
+        jLabel15.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel15.setText("Mật khẩu");
+
+        jLabel16.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel16.setText("Xác nhận mật khẩu");
+
+        jLabel17.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel17.setText("Ngày sinh");
+
+        jLabel18.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel18.setText("Giới tính");
+
+        txtMatKhauDK.setText("jPasswordField1");
+
+        txtXacNhanMK.setText("jPasswordField2");
+
+        btnDangKy.setText("Tạo tài khoản Bệnh nhân");
+
+        cboGioiTinhDK.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnDangKy, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel15)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(txtEmailDK, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnGuiOTPDK, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(2, 2, 2)
+                                .addComponent(jLabel16)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(12, 12, 12)
+                                .addComponent(txtOTPDK))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtNgaySinhDK)
+                                    .addComponent(txtMatKhauDK)
+                                    .addComponent(txtHoTenDK)
+                                    .addGroup(jPanel2Layout.createSequentialGroup()
+                                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel11)
+                                            .addComponent(jLabel13))
+                                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addGap(12, 12, 12))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel17)
+                                .addGap(168, 168, 168)))
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtSdtDK)
+                            .addComponent(txtXacNhanMK, javax.swing.GroupLayout.DEFAULT_SIZE, 167, Short.MAX_VALUE)
+                            .addComponent(cboGioiTinhDK, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel18)
+                                    .addComponent(jLabel14)
+                                    .addComponent(jLabel12))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel11)
+                    .addComponent(jLabel12))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtSdtDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHoTenDK, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel13)
+                    .addComponent(jLabel14))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEmailDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuiOTPDK)
+                    .addComponent(txtOTPDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel15)
+                    .addComponent(jLabel16))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtMatKhauDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtXacNhanMK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel17)
+                    .addComponent(jLabel18))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNgaySinhDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cboGioiTinhDK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnDangKy)
+                .addContainerGap(125, Short.MAX_VALUE))
+        );
+
+        tabAuth.addTab("Đăng ký", jPanel2);
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+
+        jLabel19.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel19.setText("Email đã đăng ký");
+
+        btnGuiOTP.setText("Gửi mã OTP");
+
+        jLabel20.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel20.setText("Mã xác thực OTP (6 số)");
+
+        jLabel21.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel21.setText("Mật khẩu mới");
+
+        jLabel22.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel22.setText("Xác nhận mật khẩu mới");
+
+        btnDoiMatKhau.setText("Xác nhận đổi mật khẩu");
+
+        jLabel23.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel23.setText("jLabel23");
+
+        txtMatKhauMoi.setText("jPasswordField1");
+
+        txtXacNhanMKMoi.setText("jPasswordField2");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel23, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(txtOTP)
+                    .addComponent(btnDoiMatKhau, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                    .addComponent(txtMatKhauMoi)
+                    .addComponent(txtXacNhanMKMoi)
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel19)
+                            .addComponent(jLabel20)
+                            .addComponent(jLabel21)
+                            .addComponent(jLabel22))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel5Layout.createSequentialGroup()
+                        .addComponent(txtEmailQMK, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnGuiOTP, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel19)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEmailQMK, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuiOTP))
+                .addGap(18, 18, 18)
+                .addComponent(jLabel20)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtOTP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel21)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtMatKhauMoi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel22)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtXacNhanMKMoi, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnDoiMatKhau)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel23)
+                .addContainerGap(79, Short.MAX_VALUE))
+        );
+
+        tabAuth.addTab("Quên mật khẩu", jPanel5);
+
+        lblTieuDeChinh.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTieuDeChinh.setForeground(new java.awt.Color(30, 41, 59));
+        lblTieuDeChinh.setText("Truy cập hệ thống");
+
+        lblMoTaChinh.setForeground(new java.awt.Color(100, 116, 139));
+        lblMoTaChinh.setText("Đăng nhập bằng email hoặc tên đăng nhập để vào không gian làm việc.");
+
+        javax.swing.GroupLayout pnlAuthContainerLayout = new javax.swing.GroupLayout(pnlAuthContainer);
+        pnlAuthContainer.setLayout(pnlAuthContainerLayout);
+        pnlAuthContainerLayout.setHorizontalGroup(
+            pnlAuthContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlAuthContainerLayout.createSequentialGroup()
+                .addGroup(pnlAuthContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlAuthContainerLayout.createSequentialGroup()
+                        .addGroup(pnlAuthContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(tabAuth, javax.swing.GroupLayout.PREFERRED_SIZE, 400, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblTieuDeChinh))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(lblMoTaChinh, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        pnlAuthContainerLayout.setVerticalGroup(
+            pnlAuthContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlAuthContainerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTieuDeChinh)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblMoTaChinh)
+                .addGap(18, 18, 18)
+                .addComponent(tabAuth)
+                .addContainerGap())
+        );
+
+        pnlRight.add(pnlAuthContainer, new java.awt.GridBagConstraints());
+
+        getContentPane().add(pnlRight);
+
+        setBounds(0, 0, 1080, 680);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -66,9 +470,355 @@ public class FrmDangNhap extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+        ThemeUtils.initTheme();
         java.awt.EventQueue.invokeLater(() -> new FrmDangNhap().setVisible(true));
+        
+    }
+    
+    private void initCustomUI() {
+        setTitle("ClinicCare - Hệ thống Quản lý Phòng khám Đa khoa");
+        setLocationRelativeTo(null);
+        jLabel23.setText("");
+        btnGuiOTPDK.setText("Gửi mã OTP");
+
+        // Chuyển pnlAuthContainer sang BorderLayout để tabAuth tự giãn hết chiều ngang, không bị kẹt ở 400px
+        pnlAuthContainer.removeAll();
+        javax.swing.JPanel pnlTopHeader = new javax.swing.JPanel();
+        pnlTopHeader.setOpaque(false);
+        pnlTopHeader.setLayout(new javax.swing.BoxLayout(pnlTopHeader, javax.swing.BoxLayout.Y_AXIS));
+        lblTieuDeChinh.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        lblMoTaChinh.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+        pnlTopHeader.add(lblTieuDeChinh);
+        pnlTopHeader.add(javax.swing.Box.createVerticalStrut(4));
+        pnlTopHeader.add(lblMoTaChinh);
+
+        pnlAuthContainer.setLayout(new java.awt.BorderLayout(0, 14));
+        pnlAuthContainer.add(pnlTopHeader, java.awt.BorderLayout.NORTH);
+        pnlAuthContainer.add(tabAuth, java.awt.BorderLayout.CENTER);
+
+        // Lưu lại ảnh icon gốc của cột trái để phóng to sắc nét
+        if (jLabel3.getIcon() instanceof javax.swing.ImageIcon imgIcon) {
+            originalMainIcon = imgIcon.getImage();
+        }
+
+        // Chỉnh màu cột trái (#0F766E)
+        jPanel3.setOpaque(false);
+        jLabel1.setForeground(java.awt.Color.WHITE);
+        jLabel3.setForeground(java.awt.Color.WHITE);
+        jLabel3.setIconTextGap(14);
+        jLabel2.setForeground(java.awt.Color.decode("#CCFBF1"));
+
+        // Xóa chữ mặc định của JPasswordField để hiện Placeholder
+        txtMatKhauDN.setText("");
+        txtMatKhauDK.setText("");
+        txtXacNhanMK.setText("");
+        txtMatKhauMoi.setText("");
+        txtXacNhanMKMoi.setText("");
+
+        // Nạp dữ liệu Giới tính
+        cboGioiTinhDK.setModel(new DefaultComboBoxModel<>(new String[]{"Nam", "Nữ", "Khác"}));
+        cboGioiTinhDK.putClientProperty(com.formdev.flatlaf.FlatClientProperties.STYLE, "arc: 8");
+
+        // Lắng nghe chuyển tab để đổi 2 Label tiêu đề
+        tabAuth.addChangeListener(e -> capNhatTieuDeTheoTab());
+        capNhatTieuDeTheoTab();
+
+        // Style thanh tab
+        tabAuth.putClientProperty(com.formdev.flatlaf.FlatClientProperties.TABBED_PANE_TAB_TYPE, "card");
+        tabAuth.putClientProperty(com.formdev.flatlaf.FlatClientProperties.TABBED_PANE_TAB_AREA_ALIGNMENT, "fill");
+        tabAuth.putClientProperty(com.formdev.flatlaf.FlatClientProperties.TABBED_PANE_HAS_FULL_BORDER, false);
+
+        // Style ô nhập liệu & nút bấm
+        ThemeUtils.styleSearchField(txtEmailDN, "bs.nguyenvanan@cliniccare.vn");
+        ThemeUtils.stylePasswordField(txtMatKhauDN, "Nhập mật khẩu...");
+
+        ThemeUtils.styleSearchField(txtHoTenDK, "Nguyễn Minh Tuấn");
+        ThemeUtils.styleSearchField(txtSdtDK, "0909 123 456");
+        ThemeUtils.styleSearchField(txtEmailDK, "minhtuan@gmail.com");
+        ThemeUtils.styleSearchField(txtOTPDK, "482915");
+        ThemeUtils.stylePasswordField(txtMatKhauDK, "Ít nhất 6 ký tự");
+        ThemeUtils.stylePasswordField(txtXacNhanMK, "Nhập lại mật khẩu");
+        ThemeUtils.styleSearchField(txtNgaySinhDK, "dd/MM/yyyy");
+
+        ThemeUtils.styleSearchField(txtEmailQMK, "Nhập email đã đăng ký...");
+        ThemeUtils.styleSearchField(txtOTP, "Nhập mã OTP 6 chữ số");
+        ThemeUtils.stylePasswordField(txtMatKhauMoi, "Nhập mật khẩu mới...");
+        ThemeUtils.stylePasswordField(txtXacNhanMKMoi, "Nhập lại mật khẩu mới...");
+
+        ThemeUtils.stylePrimaryButton(btnDangNhap);
+        ThemeUtils.stylePrimaryButton(btnDangKy);
+        ThemeUtils.stylePrimaryButton(btnDoiMatKhau);
+        ThemeUtils.styleOutlineButton(btnGuiOTPDK);
+        ThemeUtils.styleOutlineButton(btnGuiOTP);
+
+        java.awt.Cursor hand = new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR);
+        for (javax.swing.JComponent comp : new javax.swing.JComponent[]{
+            btnDangNhap, btnDangKy, btnDoiMatKhau, btnGuiOTPDK, btnGuiOTP, tabAuth
+        }) {
+            comp.setCursor(hand);
+        }
+
+        // Gắn sự kiện nút bấm & phím tắt Enter
+        txtMatKhauDN.addActionListener(e -> xuLyDangNhap());
+        btnDangNhap.addActionListener(e -> xuLyDangNhap());
+        btnGuiOTPDK.addActionListener(e -> xuLyGuiOTPDangKy());
+        btnDangKy.addActionListener(e -> xuLyDangKy());
+        btnGuiOTP.addActionListener(e -> xuLyGuiOTPQuenMK());
+        btnDoiMatKhau.addActionListener(e -> xuLyDoiMatKhau());
+
+        // Co giãn tỷ lệ mượt mà khi thay đổi kích thước cửa sổ
+        this.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                capNhatTyLeGiaoDien();
+            }
+        });
+        capNhatTyLeGiaoDien();
     }
 
+    private void capNhatTyLeGiaoDien() {
+        int winW = Math.max(getWidth(), 1080);
+        int rightW = pnlRight.getWidth() > 0 ? pnlRight.getWidth() : winW / 2;
+        int rightH = pnlRight.getHeight() > 0 ? pnlRight.getHeight() : getHeight();
+
+        // Hệ số phóng to hài hòa (1.0 ở cửa sổ thường -> tối đa 1.15 khi toàn màn hình)
+        double scale = Math.max(1.0, Math.min(winW / 1080.0, 1.15));
+
+        // 1. Khung form bên phải rộng rãi (460px -> 540px) để chứa trọn 2 cột
+        int formW = (int) Math.max(460, Math.min(rightW * 0.64, 540));
+        int formH = (int) Math.max(525, Math.min(rightH * 0.80, 610));
+        java.awt.Dimension containerDim = new java.awt.Dimension(formW, formH);
+        pnlAuthContainer.setPreferredSize(containerDim);
+        pnlAuthContainer.setMinimumSize(containerDim);
+
+        int fieldH = (int) Math.round(36 * scale);
+        int btnH = (int) Math.round(39 * scale);
+        int innerW = formW - 14;
+
+        java.awt.Font inputFont = new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, (int) Math.round(13 * scale));
+        java.awt.Font labelFont = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, (int) Math.round(12 * scale));
+        java.awt.Font btnFont = new java.awt.Font("Segoe UI", java.awt.Font.BOLD, (int) Math.round(13 * scale));
+
+        // 2. Tab Đăng nhập: 2 ô nhập + nút Đăng nhập giãn đều 100% chiều ngang
+        for (javax.swing.JComponent c : new javax.swing.JComponent[]{txtEmailDN, txtMatKhauDN}) {
+            c.setPreferredSize(new java.awt.Dimension(innerW, fieldH));
+            c.setMinimumSize(new java.awt.Dimension(innerW, fieldH));
+            c.setFont(inputFont);
+        }
+        btnDangNhap.setPreferredSize(new java.awt.Dimension(innerW, btnH));
+        btnDangNhap.setMinimumSize(new java.awt.Dimension(innerW, btnH));
+        btnDangNhap.setFont(btnFont);
+
+        // 3. Tab Đăng ký (2 cột): đặt preferred width gọn để GroupLayout chia đều 2 cột
+        for (javax.swing.JComponent c : new javax.swing.JComponent[]{
+            txtHoTenDK, txtSdtDK, txtOTPDK, txtMatKhauDK, txtXacNhanMK, txtNgaySinhDK, cboGioiTinhDK
+        }) {
+            c.setPreferredSize(new java.awt.Dimension(120, fieldH));
+            c.setMinimumSize(new java.awt.Dimension(80, fieldH));
+            c.setFont(inputFont);
+        }
+        int emailDkW = (int) Math.round(135 * scale);
+        int otpDkBtnW = (int) Math.round(96 * scale);
+        txtEmailDK.setPreferredSize(new java.awt.Dimension(emailDkW, fieldH));
+        txtEmailDK.setMinimumSize(new java.awt.Dimension(100, fieldH));
+        txtEmailDK.setFont(inputFont);
+        btnGuiOTPDK.setPreferredSize(new java.awt.Dimension(otpDkBtnW, fieldH));
+        btnGuiOTPDK.setMinimumSize(new java.awt.Dimension(otpDkBtnW, fieldH));
+        btnGuiOTPDK.setFont(labelFont);
+
+        btnDangKy.setPreferredSize(new java.awt.Dimension(innerW, btnH));
+        btnDangKy.setMinimumSize(new java.awt.Dimension(innerW, btnH));
+        btnDangKy.setFont(btnFont);
+
+        // 4. Tab Quên mật khẩu: các ô giãn đều hết chiều ngang
+        for (javax.swing.JComponent c : new javax.swing.JComponent[]{
+            txtEmailQMK, txtOTP, txtMatKhauMoi, txtXacNhanMKMoi
+        }) {
+            c.setPreferredSize(new java.awt.Dimension(200, fieldH));
+            c.setMinimumSize(new java.awt.Dimension(120, fieldH));
+            c.setFont(inputFont);
+        }
+        int otpQmkBtnW = (int) Math.round(108 * scale);
+        btnGuiOTP.setPreferredSize(new java.awt.Dimension(otpQmkBtnW, fieldH));
+        btnGuiOTP.setMinimumSize(new java.awt.Dimension(otpQmkBtnW, fieldH));
+        btnGuiOTP.setFont(labelFont);
+
+        btnDoiMatKhau.setPreferredSize(new java.awt.Dimension(innerW, btnH));
+        btnDoiMatKhau.setMinimumSize(new java.awt.Dimension(innerW, btnH));
+        btnDoiMatKhau.setFont(btnFont);
+
+        // 5. Đồng bộ cỡ chữ nhãn & tiêu đề cả 2 cột
+        for (javax.swing.JLabel lbl : new javax.swing.JLabel[]{
+            jLabel7, jLabel8, jLabel11, jLabel12, jLabel13, jLabel14,
+            jLabel15, jLabel16, jLabel17, jLabel18, jLabel19, jLabel20, jLabel21, jLabel22
+        }) {
+            lbl.setFont(labelFont);
+        }
+        tabAuth.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, (int) Math.round(12.5 * scale)));
+        lblTieuDeChinh.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, (int) Math.round(19 * scale)));
+        lblMoTaChinh.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, (int) Math.round(12.5 * scale)));
+
+        if (originalMainIcon != null) {
+            int iconSize = (int) Math.round(72 * scale);
+            jLabel3.setIcon(new javax.swing.ImageIcon(
+                    originalMainIcon.getScaledInstance(iconSize, iconSize, java.awt.Image.SCALE_SMOOTH)));
+        }
+        jLabel1.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, (int) Math.round(13 * scale)));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, (int) Math.round(19 * scale)));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, (int) Math.round(11.5 * scale)));
+        int descWidth = (int) Math.round(255 * scale);
+        jLabel2.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, (int) Math.round(12.5 * scale)));
+        jLabel2.setText("<html><div style='text-align: center; width: " + descWidth + "px; margin-top: 8px;'>"
+                + "Hệ thống quản lý phòng khám desktop: tiếp nhận bệnh nhân, đặt lịch khám, khám lâm sàng và thanh toán tập trung."
+                + "</div></html>");
+
+        jPanel1.invalidate();
+        jPanel2.invalidate();
+        jPanel5.invalidate();
+        tabAuth.invalidate();
+        pnlAuthContainer.revalidate();
+        pnlLeft.revalidate();
+        pnlRight.revalidate();
+        repaint();
+    }
+
+    private void xuLyDangNhap() {
+        String ketQua = taiKhoanBUS.xuLyDangNhap(txtEmailDN.getText(), new String(txtMatKhauDN.getPassword()));
+        if ("OK".equals(ketQua)) {
+            this.dispose();
+            new FrmMain().setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, ketQua, "Thông báo", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void xuLyGuiOTPDangKy() {
+        String kqOtpDK = taiKhoanBUS.guiMaOTPDangKy(txtEmailDK.getText());
+        if (kqOtpDK.startsWith("OK:")) {
+            JOptionPane.showMessageDialog(this,
+                    "Mã OTP xác thực Email đăng ký là: " + kqOtpDK.substring(3) + "\n(Mã có hiệu lực trong 5 phút)");
+            txtOTPDK.requestFocus();
+        } else {
+            JOptionPane.showMessageDialog(this, kqOtpDK.substring(4), "Thông báo", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void xuLyDangKy() {
+        String kqDK = taiKhoanBUS.xuLyDangKy(
+                txtHoTenDK.getText(),
+                txtSdtDK.getText(),
+                txtEmailDK.getText(),
+                txtOTPDK.getText(),
+                new String(txtMatKhauDK.getPassword()),
+                new String(txtXacNhanMK.getPassword()),
+                txtNgaySinhDK.getText(),
+                cboGioiTinhDK.getSelectedItem().toString()
+        );
+        if ("OK".equals(kqDK)) {
+            JOptionPane.showMessageDialog(this, "Tạo tài khoản Bệnh nhân thành công! Vui lòng đăng nhập.");
+            txtEmailDN.setText(txtEmailDK.getText().trim());
+            txtMatKhauDN.setText("");
+            tabAuth.setSelectedIndex(0);
+        } else {
+            JOptionPane.showMessageDialog(this, kqDK, "Lỗi đăng ký", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void xuLyGuiOTPQuenMK() {
+        String kqOTP = taiKhoanBUS.guiMaOTP(txtEmailQMK.getText());
+        if (kqOTP.startsWith("OK:")) {
+            JOptionPane.showMessageDialog(this,
+                    "Mã OTP của bạn là: " + kqOTP.substring(3) + "\n(Mã có hiệu lực trong 5 phút)");
+            txtOTP.requestFocus();
+        } else {
+            JOptionPane.showMessageDialog(this, kqOTP.substring(4), "Lỗi", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
+    private void xuLyDoiMatKhau() {
+        String kqDoiMK = taiKhoanBUS.xacNhanDoiMatKhau(
+                txtEmailQMK.getText(),
+                txtOTP.getText(),
+                new String(txtMatKhauMoi.getPassword()),
+                new String(txtXacNhanMKMoi.getPassword())
+        );
+        if ("OK".equals(kqDoiMK)) {
+            JOptionPane.showMessageDialog(this, "Đổi mật khẩu thành công! Vui lòng đăng nhập lại.");
+            txtEmailDN.setText(txtEmailQMK.getText().trim());
+            txtMatKhauDN.setText("");
+            tabAuth.setSelectedIndex(0);
+        } else {
+            JOptionPane.showMessageDialog(this, kqDoiMK, "Lỗi", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+private void capNhatTieuDeTheoTab() {
+    int index = tabAuth.getSelectedIndex();
+    switch (index) {
+        case 0 -> { // Tab Đăng nhập
+            lblTieuDeChinh.setText("Truy cập hệ thống");
+            lblMoTaChinh.setText("Đăng nhập bằng email hoặc tên đăng nhập để vào không gian làm việc.");
+        }
+        case 1 -> { // Tab Đăng ký
+            lblTieuDeChinh.setText("Đăng ký Tài khoản Bệnh nhân");
+            lblMoTaChinh.setText("Điền đầy đủ thông tin bên dưới và xác thực Email qua mã OTP 6 số.");
+        }
+        case 2 -> { // Tab Quên mật khẩu
+            lblTieuDeChinh.setText("Khôi phục mật khẩu");
+            lblMoTaChinh.setText("Nhập email đã đăng ký để nhận mã OTP và đặt lại mật khẩu mới.");
+        }
+    }
+}
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDangKy;
+    private javax.swing.JButton btnDangNhap;
+    private javax.swing.JButton btnDoiMatKhau;
+    private javax.swing.JButton btnGuiOTP;
+    private javax.swing.JButton btnGuiOTPDK;
+    private javax.swing.JComboBox<String> cboGioiTinhDK;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JLabel lblMoTaChinh;
+    private javax.swing.JLabel lblTieuDeChinh;
+    private javax.swing.JPanel pnlAuthContainer;
+    private javax.swing.JPanel pnlLeft;
+    private javax.swing.JPanel pnlRight;
+    private javax.swing.JPanel sds;
+    private javax.swing.JTabbedPane tabAuth;
+    private javax.swing.JTextField txtEmailDK;
+    private javax.swing.JTextField txtEmailDN;
+    private javax.swing.JTextField txtEmailQMK;
+    private javax.swing.JTextField txtHoTenDK;
+    private javax.swing.JPasswordField txtMatKhauDK;
+    private javax.swing.JPasswordField txtMatKhauDN;
+    private javax.swing.JPasswordField txtMatKhauMoi;
+    private javax.swing.JFormattedTextField txtNgaySinhDK;
+    private javax.swing.JTextField txtOTP;
+    private javax.swing.JTextField txtOTPDK;
+    private javax.swing.JTextField txtSdtDK;
+    private javax.swing.JPasswordField txtXacNhanMK;
+    private javax.swing.JPasswordField txtXacNhanMKMoi;
     // End of variables declaration//GEN-END:variables
 }
