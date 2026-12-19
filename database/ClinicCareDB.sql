@@ -352,3 +352,15 @@ INSERT INTO HoaDon VALUES
 INSERT INTO DanhGia (MaPhieuKham, MaBenhNhan, MaBacSi, SoSao, NoiDung, TrangThaiDuyet) VALUES
 ('PK001', 'BN001', 'BS001', 5, N'Bác sĩ khám rất tận tâm, giải thích kỹ tình trạng bệnh.', 'CHO_DUYET');
 GO
+
+
+--Chỉnh sửa bảng người thân
+USE ClinicCareDB;
+GO
+
+IF COL_LENGTH('dbo.NguoiThan', 'Email') IS NULL
+    ALTER TABLE dbo.NguoiThan ADD Email VARCHAR(100) NULL;
+
+IF COL_LENGTH('dbo.NguoiThan', 'TienSuDiUng') IS NULL
+    ALTER TABLE dbo.NguoiThan ADD TienSuDiUng NVARCHAR(255) NULL;
+GO
