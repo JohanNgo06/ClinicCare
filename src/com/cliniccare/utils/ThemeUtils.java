@@ -21,6 +21,18 @@ public class ThemeUtils {
 
     public static void initTheme() {
         FlatLightLaf.setup();
+        Color teal = Color.decode("#0F766E");
+        Color tealHover = Color.decode("#115E59");
+        Color tealPressed = Color.decode("#134E4A");
+
+        UIManager.put("Button.default.background", teal);
+        UIManager.put("Button.default.foreground", Color.WHITE);
+        UIManager.put("Button.default.focusedBackground", teal);
+        UIManager.put("Button.default.hoverBackground", tealHover);
+        UIManager.put("Button.default.pressedBackground", tealPressed);
+        UIManager.put("Button.default.borderColor", teal);
+        UIManager.put("Button.default.hoverBorderColor", tealHover);
+        UIManager.put("Button.default.focusedBorderColor", tealHover);
         UIManager.put("defaultFont", new Font("Segoe UI", Font.PLAIN, 13));
         UIManager.put("Component.accentColor", PRIMARY_TEAL);
         UIManager.put("Component.focusColor", PRIMARY_TEAL);
