@@ -3,7 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.cliniccare.gui.patient;
-
+import com.cliniccare.entity.BacSi;
+import java.text.NumberFormat;
+import java.util.Locale;
+import java.awt.Color;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Manh Ngo
@@ -13,10 +19,74 @@ public class PnlTimBacSi extends javax.swing.JPanel {
     /**
      * Creates new form PnlTimBacSi
      */
+    private BacSi bacSiDaChon;
     public PnlTimBacSi() {
-        initComponents();
+    initComponents();
+    DanhSachTheBacSi.nap(scrollDanhSach, txtLocTen,
+            flatComboBox1, flatComboBox2, flatComboBox3,
+            btnLoc, this::hienBacSiDaChon);
+    flatButton1.addActionListener(e -> xuLyXacNhanDatLich());
+}
+
+private void hienBacSiDaChon(BacSi bacSi) {
+    bacSiDaChon = bacSi;
+    lblTenBacSi.setText(bacSi.tenHienThi());
+    lblChuyenKhoa.setText(bacSi.tenChuyenKhoa());
+
+    NumberFormat tien = NumberFormat.getIntegerInstance(Locale.forLanguageTag("vi-VN"));
+    lblGia.setText(tien.format(bacSi.giaKham()) + " đ");
+}
+private String kiemTraThongTinDatLich() {
+    if (bacSiDaChon == null) {
+        return "Vui lòng chọn bác sĩ.";
+    }
+    if (jComboBox1.getSelectedIndex() <= 0) {
+        return "Vui lòng chọn người khám.";
+    }
+    if (datePicker1.getDate() == null || !datePicker1.isTextFieldValid()) {
+        return "Vui lòng chọn ngày khám hợp lệ.";
+    }
+    if (buttonGroup1.getSelection() == null) {
+        return "Vui lòng chọn giờ khám.";
+    }
+    if (buttonGroup2.getSelection() == null) {
+        return "Vui lòng chọn hình thức thanh toán.";
+    }
+    return null;
+}
+
+private void xuLyXacNhanDatLich() {
+    String loi = kiemTraThongTinDatLich();
+    if (loi != null) {
+        JOptionPane.showMessageDialog(this, loi, "Thiếu thông tin",
+                JOptionPane.WARNING_MESSAGE);
+        return;
     }
 
+    JOptionPane thongBao = taoHopXacNhan();
+    JDialog hopThoai = thongBao.createDialog(this, "Xác nhận đặt lịch");
+    hopThoai.setVisible(true);
+    hopThoai.dispose();
+
+    if (Boolean.TRUE.equals(thongBao.getValue())) {
+        JOptionPane.showMessageDialog(this, "Đã xác nhận thông tin đặt lịch.");
+    }
+}
+
+private JOptionPane taoHopXacNhan() {
+    JButton btnXacNhan = new JButton("Xác nhận");
+    JButton btnHuy = new JButton("Hủy");
+    btnHuy.setBackground(new Color(0xDC2626));
+    btnHuy.setForeground(Color.WHITE);
+
+    JOptionPane thongBao = new JOptionPane("Bạn hãy xác nhận đặt lịch",
+            JOptionPane.QUESTION_MESSAGE, JOptionPane.DEFAULT_OPTION,
+            null, new Object[]{btnXacNhan, btnHuy}, btnHuy);
+
+    btnXacNhan.addActionListener(e -> thongBao.setValue(Boolean.TRUE));
+    btnHuy.addActionListener(e -> thongBao.setValue(Boolean.FALSE));
+    return thongBao;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -25,20 +95,543 @@ public class PnlTimBacSi extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        buttonGroup1 = new javax.swing.ButtonGroup();
+        buttonGroup2 = new javax.swing.ButtonGroup();
+        PnlDauTrang = new javax.swing.JPanel();
+        PnlTieuDe = new javax.swing.JPanel();
+        lblTieuDe = new javax.swing.JLabel();
+        lblNgayHienTai = new javax.swing.JLabel();
+        PnlLoc = new javax.swing.JPanel();
+        pnlLocTen = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtLocTen = new com.formdev.flatlaf.extras.components.FlatTextField();
+        pnlLocChuyenKhoa = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        flatComboBox1 = new com.formdev.flatlaf.extras.components.FlatComboBox();
+        pnlLocGia = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        flatComboBox2 = new com.formdev.flatlaf.extras.components.FlatComboBox();
+        pnlLocDanhGia = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        flatComboBox3 = new com.formdev.flatlaf.extras.components.FlatComboBox();
+        btnLoc = new com.formdev.flatlaf.extras.components.FlatButton();
+        PnlThan = new javax.swing.JPanel();
+        scrollDanhSach = new javax.swing.JScrollPane();
+        scrollDatLich = new javax.swing.JScrollPane();
+        pnlDatLich = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
+        lblTenBacSi = new javax.swing.JLabel();
+        lblGia = new javax.swing.JLabel();
+        datePicker1 = new com.github.lgooddatepicker.components.DatePicker();
+        lblChuyenKhoa = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        pnlKhungGio = new javax.swing.JPanel();
+        btn0800 = new javax.swing.JToggleButton();
+        btn0830 = new javax.swing.JToggleButton();
+        btn0900 = new javax.swing.JToggleButton();
+        btn1000 = new javax.swing.JToggleButton();
+        btn1030 = new javax.swing.JToggleButton();
+        btn1330 = new javax.swing.JToggleButton();
+        btn1400 = new javax.swing.JToggleButton();
+        btn0930 = new javax.swing.JToggleButton();
+        btn1430 = new javax.swing.JToggleButton();
+        btn1500 = new javax.swing.JToggleButton();
+        btn1530 = new javax.swing.JToggleButton();
+        btn1600 = new javax.swing.JToggleButton();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
+        pnlThanhToan = new javax.swing.JPanel();
+        lblThanhToan = new javax.swing.JLabel();
+        rdoTaiQuay = new com.formdev.flatlaf.extras.components.FlatRadioButton();
+        rdoVnPay = new com.formdev.flatlaf.extras.components.FlatRadioButton();
+        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 32767));
+        lblTrieuChung = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
+        flatButton1 = new com.formdev.flatlaf.extras.components.FlatButton();
+
+        setBackground(new java.awt.Color(248, 250, 252));
+        setPreferredSize(new java.awt.Dimension(1040, 1024));
+        setLayout(new java.awt.BorderLayout());
+
+        PnlDauTrang.setBackground(new java.awt.Color(255, 255, 255));
+        PnlDauTrang.setLayout(new java.awt.BorderLayout());
+
+        PnlTieuDe.setPreferredSize(new java.awt.Dimension(1000, 40));
+        PnlTieuDe.setLayout(new java.awt.BorderLayout());
+
+        lblTieuDe.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblTieuDe.setText("Tìm kiếm Bác sĩ & Đặt lịch khám");
+        lblTieuDe.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        PnlTieuDe.add(lblTieuDe, java.awt.BorderLayout.CENTER);
+
+        lblNgayHienTai.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblNgayHienTai.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/icons/Quyển lịch.png"))); // NOI18N
+        lblNgayHienTai.setText("Lịch");
+        lblNgayHienTai.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+        lblNgayHienTai.setText(
+            java.time.LocalDate.now().format(
+                java.time.format.DateTimeFormatter.ofPattern(
+                    "EEEE, dd/MM/yyyy",
+                    java.util.Locale.forLanguageTag("vi-VN")
+                )
+            )
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        PnlTieuDe.add(lblNgayHienTai, java.awt.BorderLayout.EAST);
+
+        PnlDauTrang.add(PnlTieuDe, java.awt.BorderLayout.NORTH);
+
+        java.awt.GridBagLayout PnlLocLayout = new java.awt.GridBagLayout();
+        PnlLocLayout.rowWeights = new double[] {60.0};
+        PnlLoc.setLayout(PnlLocLayout);
+
+        pnlLocTen.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel1.setText("Tìm theo tên bác sĩ");
+        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 6, 3, 8));
+        jLabel1.setPreferredSize(new java.awt.Dimension(360, 36));
+        pnlLocTen.add(jLabel1, java.awt.BorderLayout.NORTH);
+
+        txtLocTen.setBorder(null);
+        txtLocTen.setMinimumSize(new java.awt.Dimension(160, 36));
+        txtLocTen.setPlaceholderText("Nhập tên bác sĩ....");
+        txtLocTen.setPreferredSize(new java.awt.Dimension(260, 36));
+        txtLocTen.setStyle("arc: 24\n\n");
+        pnlLocTen.add(txtLocTen, java.awt.BorderLayout.CENTER);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.15;
+        gridBagConstraints.insets = new java.awt.Insets(0, 8, 0, 12);
+        PnlLoc.add(pnlLocTen, gridBagConstraints);
+
+        pnlLocChuyenKhoa.setLayout(new java.awt.BorderLayout());
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setText("Chuyên khoa");
+        jLabel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 6, 3, 8));
+        jLabel2.setPreferredSize(new java.awt.Dimension(240, 36));
+        jLabel2.setRequestFocusEnabled(false);
+        pnlLocChuyenKhoa.add(jLabel2, java.awt.BorderLayout.NORTH);
+
+        flatComboBox1.setPreferredSize(new java.awt.Dimension(120, 36));
+        flatComboBox1.setStyle("arc: 12");
+        flatComboBox1.addActionListener(this::flatComboBox1ActionPerformed);
+        pnlLocChuyenKhoa.add(flatComboBox1, java.awt.BorderLayout.CENTER);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.25;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 12);
+        PnlLoc.add(pnlLocChuyenKhoa, gridBagConstraints);
+
+        pnlLocGia.setLayout(new java.awt.BorderLayout());
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("Mức giá");
+        jLabel3.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 6, 3, 8));
+        jLabel3.setPreferredSize(new java.awt.Dimension(190, 36));
+        pnlLocGia.add(jLabel3, java.awt.BorderLayout.NORTH);
+
+        flatComboBox2.setMinimumSize(new java.awt.Dimension(110, 36));
+        flatComboBox2.setPreferredSize(new java.awt.Dimension(190, 36));
+        flatComboBox2.setStyle("arc:12");
+        pnlLocGia.add(flatComboBox2, java.awt.BorderLayout.CENTER);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.2;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 12);
+        PnlLoc.add(pnlLocGia, gridBagConstraints);
+
+        pnlLocDanhGia.setLayout(new java.awt.BorderLayout());
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setText("Đánh giá");
+        jLabel4.setPreferredSize(new java.awt.Dimension(150, 36));
+        pnlLocDanhGia.add(jLabel4, java.awt.BorderLayout.NORTH);
+
+        flatComboBox3.setMinimumSize(new java.awt.Dimension(90, 36));
+        flatComboBox3.setPreferredSize(new java.awt.Dimension(150, 36));
+        flatComboBox3.setStyle("arc: 12");
+        pnlLocDanhGia.add(flatComboBox3, java.awt.BorderLayout.CENTER);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
+        gridBagConstraints.weightx = 0.15;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 12);
+        PnlLoc.add(pnlLocDanhGia, gridBagConstraints);
+
+        btnLoc.setText("Lọc");
+        btnLoc.setBackground(new java.awt.Color(15, 118, 110));
+        btnLoc.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnLoc.setForeground(new java.awt.Color(255, 255, 255));
+        btnLoc.setMaximumSize(new java.awt.Dimension(80, 36));
+        btnLoc.setPreferredSize(new java.awt.Dimension(80, 36));
+        btnLoc.setStyle("arc: 12");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.SOUTH;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 5);
+        PnlLoc.add(btnLoc, gridBagConstraints);
+
+        PnlDauTrang.add(PnlLoc, java.awt.BorderLayout.CENTER);
+
+        add(PnlDauTrang, java.awt.BorderLayout.NORTH);
+
+        PnlThan.setLayout(new java.awt.BorderLayout());
+        PnlThan.add(scrollDanhSach, java.awt.BorderLayout.CENTER);
+
+        scrollDatLich.setPreferredSize(new java.awt.Dimension(360, 100));
+
+        pnlDatLich.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlDatLich.setPreferredSize(new java.awt.Dimension(360, 360));
+        pnlDatLich.setLayout(new java.awt.GridBagLayout());
+
+        jLabel7.setText("Đặt lịch khám");
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 3, 6, 3);
+        pnlDatLich.add(jLabel7, gridBagConstraints);
+
+        jLabel8.setText("Chọn người khám");
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 3, 6, 3);
+        pnlDatLich.add(jLabel8, gridBagConstraints);
+
+        jLabel10.setText("Chọn ngày khám");
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 3, 6, 3);
+        pnlDatLich.add(jLabel10, gridBagConstraints);
+
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "-- Chọn người khám --", "Nguyễn Văn A", "Phạm Văn B", "Trần Văn D" }));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 3, 6, 3);
+        pnlDatLich.add(jComboBox1, gridBagConstraints);
+
+        lblTenBacSi.setText("Tên bác sĩ");
+        lblTenBacSi.setForeground(new java.awt.Color(15, 118, 110));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 3, 0, 3);
+        pnlDatLich.add(lblTenBacSi, gridBagConstraints);
+
+        lblGia.setText("Giá");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(0, 13, 0, 13);
+        pnlDatLich.add(lblGia, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.gridwidth = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 3, 6, 3);
+        pnlDatLich.add(datePicker1, gridBagConstraints);
+
+        lblChuyenKhoa.setText("(chuyên khoa)");
+        lblChuyenKhoa.setForeground(new java.awt.Color(15, 118, 110));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(1, 0, 1, 0);
+        pnlDatLich.add(lblChuyenKhoa, gridBagConstraints);
+
+        jLabel5.setText("Khung giờ khám");
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlDatLich.add(jLabel5, gridBagConstraints);
+
+        pnlKhungGio.setBackground(new java.awt.Color(244, 244, 244));
+        pnlKhungGio.setPreferredSize(new java.awt.Dimension(320, 102));
+        pnlKhungGio.setLayout(new java.awt.GridBagLayout());
+
+        buttonGroup1.add(btn0800);
+        btn0800.setLabel("08:00");
+        pnlKhungGio.add(btn0800, new java.awt.GridBagConstraints());
+
+        buttonGroup1.add(btn0830);
+        btn0830.setText("08:30");
+        pnlKhungGio.add(btn0830, new java.awt.GridBagConstraints());
+
+        buttonGroup1.add(btn0900);
+        btn0900.setText("09:00");
+        pnlKhungGio.add(btn0900, new java.awt.GridBagConstraints());
+
+        buttonGroup1.add(btn1000);
+        btn1000.setText("10:00");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        pnlKhungGio.add(btn1000, gridBagConstraints);
+
+        buttonGroup1.add(btn1030);
+        btn1030.setText("10:30");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        pnlKhungGio.add(btn1030, gridBagConstraints);
+
+        buttonGroup1.add(btn1330);
+        btn1330.setText("13:30");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        pnlKhungGio.add(btn1330, gridBagConstraints);
+
+        buttonGroup1.add(btn1400);
+        btn1400.setText("14:00");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 1;
+        pnlKhungGio.add(btn1400, gridBagConstraints);
+
+        buttonGroup1.add(btn0930);
+        btn0930.setText("09:30");
+        pnlKhungGio.add(btn0930, new java.awt.GridBagConstraints());
+
+        buttonGroup1.add(btn1430);
+        btn1430.setText("14:30");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        pnlKhungGio.add(btn1430, gridBagConstraints);
+
+        buttonGroup1.add(btn1500);
+        btn1500.setText("15:00");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        pnlKhungGio.add(btn1500, gridBagConstraints);
+
+        buttonGroup1.add(btn1530);
+        btn1530.setText("15:30");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        pnlKhungGio.add(btn1530, gridBagConstraints);
+
+        buttonGroup1.add(btn1600);
+        btn1600.setText("16:00");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 2;
+        pnlKhungGio.add(btn1600, gridBagConstraints);
+
+        String mauKhungGio =
+        "background: #FFFFFF; foreground: #0F766E; borderColor: #0F766E;"
+        + "selectedBackground: #0F766E; selectedForeground: #FFFFFF;"
+        + "selectedBorderColor: #0F766E;"
+        + "disabledBackground: #F1F5F9; disabledText: #64748B;"
+        + "disabledBorderColor: #E2E8F0;";
+
+        for (javax.swing.AbstractButton nut
+            : java.util.Collections.list(buttonGroup1.getElements())) {
+            nut.putClientProperty("FlatLaf.style", mauKhungGio);
+        }
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlDatLich.add(pnlKhungGio, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        gridBagConstraints.weighty = 1.0;
+        pnlDatLich.add(filler1, gridBagConstraints);
+
+        pnlThanhToan.setBackground(new java.awt.Color(255, 255, 255));
+        pnlThanhToan.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        pnlThanhToan.setPreferredSize(new java.awt.Dimension(320, 110));
+        pnlThanhToan.setLayout(new java.awt.GridBagLayout());
+
+        lblThanhToan.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblThanhToan.setText("Hình thức thanh toán");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        pnlThanhToan.add(lblThanhToan, gridBagConstraints);
+
+        buttonGroup2.add(rdoTaiQuay);
+        rdoTaiQuay.setText("Thanh toán tại quầy (Thanh toán khi check-in)");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        pnlThanhToan.add(rdoTaiQuay, gridBagConstraints);
+
+        buttonGroup2.add(rdoVnPay);
+        rdoVnPay.setText("Thanh toán trước qua VNPay Sandbox");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(5, 0, 5, 0);
+        pnlThanhToan.add(rdoVnPay, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        gridBagConstraints.weighty = 1.0;
+        pnlThanhToan.add(filler2, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlDatLich.add(pnlThanhToan, gridBagConstraints);
+
+        lblTrieuChung.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblTrieuChung.setText("Triệu chứng ban đầu");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlDatLich.add(lblTrieuChung, gridBagConstraints);
+
+        jTextArea1.setColumns(20);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setRows(5);
+        jScrollPane1.setViewportView(jTextArea1);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 10;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlDatLich.add(jScrollPane1, gridBagConstraints);
+
+        flatButton1.setText("Xác nhận đặt lịch");
+        flatButton1.setBackground(new java.awt.Color(15, 118, 110));
+        flatButton1.setForeground(new java.awt.Color(255, 255, 255));
+        flatButton1.setPreferredSize(new java.awt.Dimension(350, 36));
+        flatButton1.setStyle("arc:14\n");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 11;
+        gridBagConstraints.gridwidth = java.awt.GridBagConstraints.REMAINDER;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        pnlDatLich.add(flatButton1, gridBagConstraints);
+
+        scrollDatLich.setViewportView(pnlDatLich);
+
+        PnlThan.add(scrollDatLich, java.awt.BorderLayout.EAST);
+
+        add(PnlThan, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void flatComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_flatComboBox1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_flatComboBox1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel PnlDauTrang;
+    private javax.swing.JPanel PnlLoc;
+    private javax.swing.JPanel PnlThan;
+    private javax.swing.JPanel PnlTieuDe;
+    private javax.swing.JToggleButton btn0800;
+    private javax.swing.JToggleButton btn0830;
+    private javax.swing.JToggleButton btn0900;
+    private javax.swing.JToggleButton btn0930;
+    private javax.swing.JToggleButton btn1000;
+    private javax.swing.JToggleButton btn1030;
+    private javax.swing.JToggleButton btn1330;
+    private javax.swing.JToggleButton btn1400;
+    private javax.swing.JToggleButton btn1430;
+    private javax.swing.JToggleButton btn1500;
+    private javax.swing.JToggleButton btn1530;
+    private javax.swing.JToggleButton btn1600;
+    private com.formdev.flatlaf.extras.components.FlatButton btnLoc;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.ButtonGroup buttonGroup2;
+    private com.github.lgooddatepicker.components.DatePicker datePicker1;
+    private javax.swing.Box.Filler filler1;
+    private javax.swing.Box.Filler filler2;
+    private com.formdev.flatlaf.extras.components.FlatButton flatButton1;
+    private com.formdev.flatlaf.extras.components.FlatComboBox flatComboBox1;
+    private com.formdev.flatlaf.extras.components.FlatComboBox flatComboBox2;
+    private com.formdev.flatlaf.extras.components.FlatComboBox flatComboBox3;
+    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JLabel lblChuyenKhoa;
+    private javax.swing.JLabel lblGia;
+    private javax.swing.JLabel lblNgayHienTai;
+    private javax.swing.JLabel lblTenBacSi;
+    private javax.swing.JLabel lblThanhToan;
+    private javax.swing.JLabel lblTieuDe;
+    private javax.swing.JLabel lblTrieuChung;
+    private javax.swing.JPanel pnlDatLich;
+    private javax.swing.JPanel pnlKhungGio;
+    private javax.swing.JPanel pnlLocChuyenKhoa;
+    private javax.swing.JPanel pnlLocDanhGia;
+    private javax.swing.JPanel pnlLocGia;
+    private javax.swing.JPanel pnlLocTen;
+    private javax.swing.JPanel pnlThanhToan;
+    private com.formdev.flatlaf.extras.components.FlatRadioButton rdoTaiQuay;
+    private com.formdev.flatlaf.extras.components.FlatRadioButton rdoVnPay;
+    private javax.swing.JScrollPane scrollDanhSach;
+    private javax.swing.JScrollPane scrollDatLich;
+    private com.formdev.flatlaf.extras.components.FlatTextField txtLocTen;
     // End of variables declaration//GEN-END:variables
 }
