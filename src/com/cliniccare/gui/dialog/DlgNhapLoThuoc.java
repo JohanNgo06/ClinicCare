@@ -4,22 +4,147 @@
  */
 package com.cliniccare.gui.dialog;
 
-/**
- *
- * @author Manh Ngo
- */
+import com.cliniccare.bus.KhoThuocBUS;
+import com.cliniccare.utils.ThemeUtils;
+
+import java.util.concurrent.Callable;
+import javax.swing.JOptionPane;
+
 public class DlgNhapLoThuoc extends javax.swing.JDialog {
-    
+    private final KhoThuocBUS bus = new KhoThuocBUS();
+    private Callable<Void> lenhLuu;
+    private KhoThuocBUS.Kho kho;
+// Mở dialog và trả về yêu cầu lưu
+public Callable<Void> mo() {
+
+    lenhLuu = null;
+
+    setVisible(true);
+
+    return lenhLuu;
+}
+
+// Thiết lập các nút
+private void ganNut() {
+
+    ThemeUtils.stylePrimaryButton(btnXacNhan);
+    ThemeUtils.styleOutlineButton(btnHuy);
+
+    setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+    // Nút xác nhận
+    btnXacNhan.addActionListener(e -> {
+
+        xacNhan();
+    });
+
+    // Nút hủy
+    btnHuy.addActionListener(e -> {
+
+        dispose();
+    });
+
+    // Nút X trên giao diện
+    lblDong.addMouseListener(
+            new java.awt.event.MouseAdapter() {
+
+        @Override
+        public void mouseClicked(
+                java.awt.event.MouseEvent e
+        ) {
+
+            dispose();
+        }
+    });
+}
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DlgNhapLoThuoc.class.getName());
 
     /**
      * Creates new form DlgNhapLoThuoc
      */
-    public DlgNhapLoThuoc(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
-        initComponents();
-    }
+    public DlgNhapLoThuoc(java.awt.Frame parent,boolean modal) {
+    super(parent, modal);
+    initComponents();
+    ganNut();
+    setLocationRelativeTo(parent);
+    // Xóa dữ liệu mặc định
+    txtSoLo.setText("");
+    txtSoLuong.setText("");
+    txtGia.setText("");
+    txtNCC.setText("");
 
+    // Xóa các Item mặc định
+    cboChonThuoc.removeAllItems();
+
+    // Tồn hiện tại
+    lblThuocTon.setText("Tồn hiện tại —");
+
+    // CSDL chưa có hai trường này
+    dpNSX.setEnabled(false);
+    txtNCC.setEnabled(false);
+    dpNSX.setToolTipText("CSDL chưa có");
+    txtNCC.setToolTipText("CSDL chưa có");
+    // Cập nhật tồn kho khi chọn thuốc
+    cboChonThuoc.addActionListener(e -> {
+        hienTon();
+    });
+    
+}
+    public void setKho(KhoThuocBUS.Kho k) {
+        kho = k;
+        cboChonThuoc.removeAllItems();
+        // Đưa thuốc từ CSDL lên ComboBox
+        for (var t : k.thuoc()) {
+            cboChonThuoc.addItem(
+                    t.maThuoc() + " - " + t.tenThuoc()
+            );
+        }
+        hienTon();
+}
+private void hienTon() {
+    int i = cboChonThuoc.getSelectedIndex();
+    if (kho == null || i < 0) {
+        lblThuocTon.setText("Tồn hiện tại —");
+        return;
+    }
+    // Lấy thuốc đang chọn
+    var t = kho.thuoc().get(i);
+    // Tính tổng tồn kho khả dụng
+    long ton = bus.tonHienTai(kho, t);
+    // Hiển thị lên JLabel
+    lblThuocTon.setText(
+        "Tồn hiện tại: "+ ton + " " + t.donViTinh()
+    );
+}
+private void xacNhan() {
+    int i = cboChonThuoc.getSelectedIndex();
+    if (kho == null || i < 0) {
+        JOptionPane.showMessageDialog(
+                this,"Vui lòng chọn thuốc."
+        );
+        return;
+    }
+    // Lấy thuốc được chọn
+    var t = kho.thuoc().get(i);
+    // Lấy thông tin nhập kho
+    String so = txtSoLo.getText();
+    String sl = txtSoLuong.getText();
+    String gia = txtGia.getText();
+    // Lấy ngày từ LGoodDatePicker
+    java.time.LocalDate han = dpHSD.getDate();
+    // Chuyển yêu cầu lưu sang BUS
+    lenhLuu = () -> {
+        bus.nhapLoTuForm(
+                t,
+                so,
+                han,
+                sl,
+                gia
+        );
+        return null;
+    };
+    dispose();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -29,18 +154,233 @@ public class DlgNhapLoThuoc extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        pnlNen = new javax.swing.JPanel();
+        pnlTieuDe = new javax.swing.JPanel();
+        lblTieuDe = new javax.swing.JLabel();
+        lblDong = new javax.swing.JLabel();
+        pnlNoiDung = new javax.swing.JPanel();
+        pnlChonThuoc = new javax.swing.JPanel();
+        lblChonThuoc = new javax.swing.JLabel();
+        lblThuocTon = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        cboChonThuoc = new javax.swing.JComboBox<>();
+        pnlSoLoSoLuong = new javax.swing.JPanel();
+        pnlSoLo = new javax.swing.JPanel();
+        lblSoLo = new javax.swing.JLabel();
+        txtSoLo = new javax.swing.JTextField();
+        pnlSoLuong = new javax.swing.JPanel();
+        lblSoLuong = new javax.swing.JLabel();
+        txtSoLuong = new javax.swing.JTextField();
+        pnlNSXvaHSD = new javax.swing.JPanel();
+        pnlNSX = new javax.swing.JPanel();
+        lblNSX = new javax.swing.JLabel();
+        dpNSX = new com.github.lgooddatepicker.components.DatePicker();
+        pnlHSD = new javax.swing.JPanel();
+        dpHSD = new com.github.lgooddatepicker.components.DatePicker();
+        lblHSD = new javax.swing.JLabel();
+        pnlGiaNhap = new javax.swing.JPanel();
+        pnlGia = new javax.swing.JPanel();
+        lblGia = new javax.swing.JLabel();
+        txtGia = new javax.swing.JTextField();
+        jPanel3 = new javax.swing.JPanel();
+        lblNCC = new javax.swing.JLabel();
+        txtNCC = new javax.swing.JTextField();
+        pnlKet = new javax.swing.JPanel();
+        btnHuy = new javax.swing.JButton();
+        btnXacNhan = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setUndecorated(true);
+        setResizable(false);
+
+        pnlNen.setBackground(new java.awt.Color(255, 255, 255));
+        pnlNen.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        pnlNen.setLayout(new java.awt.BorderLayout());
+
+        pnlTieuDe.setBackground(new java.awt.Color(255, 255, 255));
+        pnlTieuDe.setBorder(javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, new java.awt.Color(226, 232, 240)));
+        pnlTieuDe.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        pnlTieuDe.setPreferredSize(new java.awt.Dimension(632, 45));
+        pnlTieuDe.setLayout(new java.awt.BorderLayout());
+
+        lblTieuDe.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTieuDe.setText("Nhập Lô Thuốc Vào Kho");
+        pnlTieuDe.add(lblTieuDe, java.awt.BorderLayout.CENTER);
+
+        lblDong.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        lblDong.setText("x");
+        pnlTieuDe.add(lblDong, java.awt.BorderLayout.EAST);
+
+        pnlNen.add(pnlTieuDe, java.awt.BorderLayout.NORTH);
+
+        pnlNoiDung.setBackground(new java.awt.Color(255, 255, 255));
+        pnlNoiDung.setPreferredSize(new java.awt.Dimension(632, 300));
+
+        pnlChonThuoc.setBackground(new java.awt.Color(255, 255, 255));
+        pnlChonThuoc.setPreferredSize(new java.awt.Dimension(632, 59));
+        pnlChonThuoc.setLayout(new java.awt.BorderLayout(0, 5));
+
+        lblChonThuoc.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblChonThuoc.setText("Chọn Thuốc Từ Danh Mục");
+        pnlChonThuoc.add(lblChonThuoc, java.awt.BorderLayout.CENTER);
+
+        lblThuocTon.setBackground(new java.awt.Color(204, 251, 241));
+        lblThuocTon.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        lblThuocTon.setForeground(new java.awt.Color(15, 118, 110));
+        lblThuocTon.setIcon(new javax.swing.ImageIcon("C:\\Users\\Cuong\\Downloads\\Hoptonthuoc.png")); // NOI18N
+        lblThuocTon.setText("Tồn Hiện Tại: 12 viên");
+        lblThuocTon.setOpaque(true);
+        pnlChonThuoc.add(lblThuocTon, java.awt.BorderLayout.LINE_END);
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
+        jPanel1.setPreferredSize(new java.awt.Dimension(632, 36));
+        jPanel1.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Cuong\\Downloads\\kinhlup.png")); // NOI18N
+        jLabel1.setOpaque(true);
+        jPanel1.add(jLabel1, java.awt.BorderLayout.WEST);
+
+        cboChonThuoc.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cboChonThuoc.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        cboChonThuoc.setPreferredSize(new java.awt.Dimension(72, 36));
+        jPanel1.add(cboChonThuoc, java.awt.BorderLayout.CENTER);
+
+        pnlChonThuoc.add(jPanel1, java.awt.BorderLayout.SOUTH);
+
+        pnlSoLoSoLuong.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSoLoSoLuong.setPreferredSize(new java.awt.Dimension(100, 58));
+        pnlSoLoSoLuong.setLayout(new java.awt.GridLayout(1, 0, 15, 0));
+
+        pnlSoLo.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSoLo.setPreferredSize(new java.awt.Dimension(100, 58));
+        pnlSoLo.setLayout(new java.awt.BorderLayout(0, 5));
+
+        lblSoLo.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSoLo.setText("Số Lô");
+        pnlSoLo.add(lblSoLo, java.awt.BorderLayout.CENTER);
+
+        txtSoLo.setText("jTextField1");
+        txtSoLo.setPreferredSize(new java.awt.Dimension(73, 36));
+        pnlSoLo.add(txtSoLo, java.awt.BorderLayout.SOUTH);
+
+        pnlSoLoSoLuong.add(pnlSoLo);
+
+        pnlSoLuong.setBackground(new java.awt.Color(255, 255, 255));
+        pnlSoLuong.setPreferredSize(new java.awt.Dimension(100, 58));
+        pnlSoLuong.setLayout(new java.awt.BorderLayout(0, 5));
+
+        lblSoLuong.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblSoLuong.setText("Số Lượng Nhập");
+        pnlSoLuong.add(lblSoLuong, java.awt.BorderLayout.CENTER);
+
+        txtSoLuong.setText("jTextField2");
+        txtSoLuong.setPreferredSize(new java.awt.Dimension(73, 36));
+        pnlSoLuong.add(txtSoLuong, java.awt.BorderLayout.SOUTH);
+
+        pnlSoLoSoLuong.add(pnlSoLuong);
+
+        pnlNSXvaHSD.setBackground(new java.awt.Color(255, 255, 255));
+        pnlNSXvaHSD.setPreferredSize(new java.awt.Dimension(100, 58));
+        pnlNSXvaHSD.setLayout(new java.awt.GridLayout(1, 0, 15, 0));
+
+        pnlNSX.setBackground(new java.awt.Color(255, 255, 255));
+        pnlNSX.setLayout(new java.awt.BorderLayout(0, 5));
+
+        lblNSX.setText("Ngày Sản Xuất");
+        pnlNSX.add(lblNSX, java.awt.BorderLayout.CENTER);
+
+        dpNSX.setBackground(new java.awt.Color(255, 255, 255));
+        dpNSX.setPreferredSize(new java.awt.Dimension(143, 36));
+        pnlNSX.add(dpNSX, java.awt.BorderLayout.SOUTH);
+
+        pnlNSXvaHSD.add(pnlNSX);
+
+        pnlHSD.setBackground(new java.awt.Color(255, 255, 255));
+        pnlHSD.setLayout(new java.awt.BorderLayout(0, 5));
+
+        dpHSD.setBackground(new java.awt.Color(255, 255, 255));
+        dpHSD.setPreferredSize(new java.awt.Dimension(143, 36));
+        pnlHSD.add(dpHSD, java.awt.BorderLayout.SOUTH);
+
+        lblHSD.setText("Hạn Sử Dụng");
+        pnlHSD.add(lblHSD, java.awt.BorderLayout.CENTER);
+
+        pnlNSXvaHSD.add(pnlHSD);
+
+        pnlGiaNhap.setBackground(new java.awt.Color(255, 255, 255));
+        pnlGiaNhap.setPreferredSize(new java.awt.Dimension(0, 58));
+        pnlGiaNhap.setLayout(new java.awt.GridLayout(1, 0, 15, 0));
+
+        pnlGia.setBackground(new java.awt.Color(255, 255, 255));
+        pnlGia.setLayout(new java.awt.BorderLayout(0, 5));
+
+        lblGia.setText("Giá Nhập Đơn Vị");
+        pnlGia.add(lblGia, java.awt.BorderLayout.CENTER);
+
+        txtGia.setText("jTextField1");
+        txtGia.setPreferredSize(new java.awt.Dimension(73, 36));
+        pnlGia.add(txtGia, java.awt.BorderLayout.SOUTH);
+
+        pnlGiaNhap.add(pnlGia);
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new java.awt.BorderLayout());
+
+        lblNCC.setText("Nhà Cung Cấp");
+        jPanel3.add(lblNCC, java.awt.BorderLayout.CENTER);
+
+        txtNCC.setText("jTextField1");
+        txtNCC.setPreferredSize(new java.awt.Dimension(73, 36));
+        jPanel3.add(txtNCC, java.awt.BorderLayout.SOUTH);
+
+        pnlGiaNhap.add(jPanel3);
+
+        javax.swing.GroupLayout pnlNoiDungLayout = new javax.swing.GroupLayout(pnlNoiDung);
+        pnlNoiDung.setLayout(pnlNoiDungLayout);
+        pnlNoiDungLayout.setHorizontalGroup(
+            pnlNoiDungLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlChonThuoc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlSoLoSoLuong, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlNSXvaHSD, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlGiaNhap, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        pnlNoiDungLayout.setVerticalGroup(
+            pnlNoiDungLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlNoiDungLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pnlChonThuoc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlSoLoSoLuong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlNSXvaHSD, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(pnlGiaNhap, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10))
         );
+
+        pnlNen.add(pnlNoiDung, java.awt.BorderLayout.CENTER);
+
+        pnlKet.setBackground(new java.awt.Color(255, 255, 255));
+        pnlKet.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(1, 0, 0, 0, new java.awt.Color(226, 232, 240)), javax.swing.BorderFactory.createEmptyBorder(15, 0, 0, 0)));
+        pnlKet.setPreferredSize(new java.awt.Dimension(632, 49));
+        pnlKet.setLayout(new java.awt.BorderLayout(0, 10));
+
+        btnHuy.setText("Hủy");
+        btnHuy.setPreferredSize(new java.awt.Dimension(59, 23));
+        pnlKet.add(btnHuy, java.awt.BorderLayout.WEST);
+
+        btnXacNhan.setBackground(new java.awt.Color(0, 118, 110));
+        btnXacNhan.setForeground(new java.awt.Color(255, 255, 255));
+        btnXacNhan.setIcon(new javax.swing.ImageIcon("C:\\Users\\Cuong\\Downloads\\DauTich.png")); // NOI18N
+        btnXacNhan.setText("Xác Nhận Nhập Lô");
+        btnXacNhan.setPreferredSize(new java.awt.Dimension(163, 23));
+        pnlKet.add(btnXacNhan, java.awt.BorderLayout.EAST);
+
+        pnlNen.add(pnlKet, java.awt.BorderLayout.PAGE_END);
+
+        getContentPane().add(pnlNen, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -83,5 +423,40 @@ public class DlgNhapLoThuoc extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnHuy;
+    private javax.swing.JButton btnXacNhan;
+    private javax.swing.JComboBox<String> cboChonThuoc;
+    private com.github.lgooddatepicker.components.DatePicker dpHSD;
+    private com.github.lgooddatepicker.components.DatePicker dpNSX;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JLabel lblChonThuoc;
+    private javax.swing.JLabel lblDong;
+    private javax.swing.JLabel lblGia;
+    private javax.swing.JLabel lblHSD;
+    private javax.swing.JLabel lblNCC;
+    private javax.swing.JLabel lblNSX;
+    private javax.swing.JLabel lblSoLo;
+    private javax.swing.JLabel lblSoLuong;
+    private javax.swing.JLabel lblThuocTon;
+    private javax.swing.JLabel lblTieuDe;
+    private javax.swing.JPanel pnlChonThuoc;
+    private javax.swing.JPanel pnlGia;
+    private javax.swing.JPanel pnlGiaNhap;
+    private javax.swing.JPanel pnlHSD;
+    private javax.swing.JPanel pnlKet;
+    private javax.swing.JPanel pnlNSX;
+    private javax.swing.JPanel pnlNSXvaHSD;
+    private javax.swing.JPanel pnlNen;
+    private javax.swing.JPanel pnlNoiDung;
+    private javax.swing.JPanel pnlSoLo;
+    private javax.swing.JPanel pnlSoLoSoLuong;
+    private javax.swing.JPanel pnlSoLuong;
+    private javax.swing.JPanel pnlTieuDe;
+    private javax.swing.JTextField txtGia;
+    private javax.swing.JTextField txtNCC;
+    private javax.swing.JTextField txtSoLo;
+    private javax.swing.JTextField txtSoLuong;
     // End of variables declaration//GEN-END:variables
 }
